@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
+  <defs>
+    <linearGradient id="auroraBg" x1="0" y1="0" x2="512" y2="512" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#3A6FD8" />
+      <stop offset="55%" stop-color="#6EC6FF" />
+      <stop offset="100%" stop-color="#8B8CF6" />
+    </linearGradient>
+    <linearGradient id="prismFill" x1="256" y1="128" x2="256" y2="360" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F8FAFF" stop-opacity="0.98" />
+      <stop offset="100%" stop-color="#C9D6EF" stop-opacity="0.85" />
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#auroraBg)" />
+  <circle cx="256" cy="256" r="154" stroke="#F8FAFF" stroke-opacity="0.32" stroke-width="10" />
+  <ellipse cx="256" cy="256" rx="186" ry="74" transform="rotate(-28 256 256)" stroke="#F8FAFF" stroke-opacity="0.88" stroke-width="14" />
+  <path d="M256 128L342 328H170L256 128Z" fill="url(#prismFill)" />
+  <path d="M256 128V328L342 328L256 128Z" fill="#EAF6FF" fill-opacity="0.55" />
+</svg>

@@ -1,0 +1,98 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --bg-primary: #F8FAFF;
+  --bg-secondary: #EEF5FD;
+  --bg-card: #FFFFFF;
+  --bg-card-solid: #FFFFFF;
+  --aurora-blue: #6EC6FF;
+  --deep-sky: #3A6FD8;
+  --galaxy-purple: #8B8CF6;
+  --silver-dream: #DCE6F4;
+  --text-primary: #1E3A5F;
+  --text-heading: #0F2544;
+  --text-secondary: #5B7699;
+  --border-subtle: #DCE6F4;
+  --glass-shadow: 0 1px 2px rgba(15, 37, 68, 0.04);
+}
+
+.dark {
+  --bg-primary: #101629;
+  --bg-secondary: #1B2540;
+  --bg-card: #161F36;
+  --bg-card-solid: #161F36;
+  --aurora-blue: #6EC6FF;
+  --deep-sky: #6EC6FF;
+  --galaxy-purple: #A59BFF;
+  --silver-dream: #283552;
+  --text-primary: #E4ECFA;
+  --text-heading: #F8FAFF;
+  --text-secondary: #9BB0D3;
+  --border-subtle: #283552;
+  --glass-shadow: 0 1px 3px rgba(4, 9, 24, 0.35);
+}
+
+@layer base {
+  html {
+    font-family: 'Manrope', system-ui, -apple-system, sans-serif;
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    transition: background-color 220ms ease, color 220ms ease;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    color: var(--text-heading);
+    text-wrap: balance;
+    letter-spacing: -0.015em;
+  }
+
+  .font-mono-num {
+    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.celestial-surface {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--glass-shadow);
+  transition: background-color 200ms ease, border-color 200ms ease;
+}
+
+.celestial-aurora-canvas {
+  background-image:
+    radial-gradient(ellipse 75% 32% at 20% 0%, rgba(110, 198, 255, 0.12), transparent 65%),
+    radial-gradient(ellipse 60% 28% at 85% 0%, rgba(139, 140, 246, 0.09), transparent 60%);
+}
+
+.dark .celestial-aurora-canvas {
+  background-image:
+    radial-gradient(ellipse 75% 32% at 20% 0%, rgba(110, 198, 255, 0.10), transparent 65%),
+    radial-gradient(ellipse 60% 28% at 85% 0%, rgba(165, 155, 255, 0.10), transparent 60%);
+}
+
+.pb-safe {
+  padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

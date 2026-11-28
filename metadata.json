@@ -1,0 +1,6 @@
+{
+  "name": "ALEXA FINANCE",
+  "description": "Beyond Numbers. Build Your Future. Ekosistem pengelolaan keuangan pribadi dengan identitas visual Celestial Aurora.",
+  "requestFramePermissions": ["geolocation"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

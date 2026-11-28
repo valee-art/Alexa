@@ -1,0 +1,289 @@
+{
+  "entities": {
+    "UserProfileDoc": {
+      "title": "UserProfileDoc",
+      "description": "Profil privat pengguna terautentikasi pada ALEXA FINANCE",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "email": { "type": "string", "minLength": 3, "maxLength": 180 },
+        "avatarUrl": { "type": "string", "maxLength": 500 },
+        "authMode": { "type": "string", "enum": ["local", "google"] },
+        "hasCompletedOnboarding": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "userId", "name", "email", "authMode", "hasCompletedOnboarding", "createdAt", "updatedAt"]
+    },
+    "FinancialSettingsDoc": {
+      "title": "FinancialSettingsDoc",
+      "description": "Pengaturan tema, ambang batas anggaran, dan target rasio tabungan",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "theme": { "type": "string", "enum": ["celestial", "galaxy", "auto"] },
+        "currency": { "type": "string", "enum": ["IDR"] },
+        "language": { "type": "string", "enum": ["id"] },
+        "notificationsEnabled": { "type": "boolean" },
+        "budgetWarningThreshold": { "type": "number" },
+        "reminderLeadDays": { "type": "number" },
+        "monthlyTargetSavingsRate": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "userId", "theme", "currency", "language", "notificationsEnabled", "budgetWarningThreshold", "reminderLeadDays", "monthlyTargetSavingsRate", "createdAt", "updatedAt"]
+    },
+    "WalletDoc": {
+      "title": "WalletDoc",
+      "description": "Dompet keuangan pengguna",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "type": { "type": "string", "enum": ["Tunai", "Bank", "Dompet Digital", "Pribadi", "Bisnis", "Lainnya"] },
+        "balance": { "type": "number" },
+        "initialBalance": { "type": "number" },
+        "color": { "type": "string", "maxLength": 20 },
+        "isArchived": { "type": "boolean" },
+        "note": { "type": "string", "maxLength": 300 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "userId", "name", "type", "balance", "initialBalance", "color", "isArchived", "createdAt", "updatedAt"]
+    },
+    "CategoryDoc": {
+      "title": "CategoryDoc",
+      "description": "Kategori dan subkategori transaksi",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "domain": { "type": "string", "enum": ["income", "expense", "savings", "debt_receivable", "asset", "investment"] },
+        "name": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "subcategories": { "type": "array" },
+        "isCustom": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "userId", "domain", "name", "subcategories", "isCustom", "createdAt", "updatedAt"]
+    },
+    "TransactionDoc": {
+      "title": "TransactionDoc",
+      "description": "Catatan transaksi keuangan pengguna",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "type": { "type": "string", "enum": ["income", "expense", "transfer", "savings_allocation", "debt_payment", "receivable_return"] },
+        "amount": { "type": "number" },
+        "category": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "subcategory": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "date": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$", "maxLength": 10 },
+        "time": { "type": "string", "pattern": "^\\d{2}:\\d{2}$", "maxLength": 5 },
+        "walletId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "toWalletId": { "type": "string", "maxLength": 128 },
+        "savingsGoalId": { "type": "string", "maxLength": 128 },
+        "debtId": { "type": "string", "maxLength": 128 },
+        "receivableId": { "type": "string", "maxLength": 128 },
+        "description": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "notes": { "type": "string", "maxLength": 500 },
+        "attachmentName": { "type": "string", "maxLength": 160 },
+        "recurrence": { "type": "string", "enum": ["none", "daily", "weekly", "monthly", "yearly"] },
+        "isReminderActive": { "type": "boolean" },
+        "decisionReason": { "type": "string", "maxLength": 80 },
+        "decisionReflection": { "type": "string", "maxLength": 400 },
+        "syncStatus": { "type": "string", "enum": ["synced_local", "synced_cloud", "pending_cloud"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "userId", "type", "amount", "category", "subcategory", "date", "time", "walletId", "description", "recurrence", "syncStatus", "createdAt", "updatedAt"]
+    },
+    "BudgetDoc": {
+      "title": "BudgetDoc",
+      "description": "Batas anggaran pengeluaran",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "period": { "type": "string", "enum": ["daily", "weekly", "monthly", "yearly", "custom"] },
+        "category": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "limitAmount": { "type": "number" },
+        "startDate": { "type": "string", "maxLength": 10 },
+        "endDate": { "type": "string", "maxLength": 10 },
+        "alertEnabled": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "userId", "name", "period", "category", "limitAmount", "alertEnabled", "createdAt", "updatedAt"]
+    },
+    "SavingsGoalDoc": {
+      "title": "SavingsGoalDoc",
+      "description": "Target tabungan pengguna",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "category": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "targetAmount": { "type": "number" },
+        "currentAmount": { "type": "number" },
+        "deadline": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$", "maxLength": 10 },
+        "contributions": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "userId", "name", "category", "targetAmount", "currentAmount", "deadline", "contributions", "createdAt", "updatedAt"]
+    },
+    "DebtDoc": {
+      "title": "DebtDoc",
+      "description": "Catatan utang dan cicilan",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "category": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "lender": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "totalAmount": { "type": "number" },
+        "remainingAmount": { "type": "number" },
+        "dueDate": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$", "maxLength": 10 },
+        "monthlyInstallment": { "type": "number" },
+        "status": { "type": "string", "enum": ["active", "paid"] },
+        "note": { "type": "string", "maxLength": 300 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "userId", "name", "category", "lender", "totalAmount", "remainingAmount", "dueDate", "status", "createdAt", "updatedAt"]
+    },
+    "ReceivableDoc": {
+      "title": "ReceivableDoc",
+      "description": "Catatan piutang pengguna",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "category": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "borrower": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "totalAmount": { "type": "number" },
+        "remainingAmount": { "type": "number" },
+        "dueDate": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$", "maxLength": 10 },
+        "status": { "type": "string", "enum": ["active", "settled"] },
+        "note": { "type": "string", "maxLength": 300 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "userId", "name", "category", "borrower", "totalAmount", "remainingAmount", "dueDate", "status", "createdAt", "updatedAt"]
+    },
+    "AssetDoc": {
+      "title": "AssetDoc",
+      "description": "Daftar aset non-kas pengguna",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "category": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "estimatedValue": { "type": "number" },
+        "acquisitionDate": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$", "maxLength": 10 },
+        "note": { "type": "string", "maxLength": 300 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "userId", "name", "category", "estimatedValue", "acquisitionDate", "createdAt", "updatedAt"]
+    },
+    "InvestmentDoc": {
+      "title": "InvestmentDoc",
+      "description": "Catatan manual portofolio investasi pengguna",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "category": { "type": "string", "enum": ["Emas", "Deposito", "Reksa dana", "Saham", "Obligasi", "Aset investasi lainnya"] },
+        "units": { "type": "number" },
+        "investedCapital": { "type": "number" },
+        "currentValue": { "type": "number" },
+        "lastUpdatedNote": { "type": "string", "maxLength": 300 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "userId", "name", "category", "units", "investedCapital", "currentValue", "createdAt", "updatedAt"]
+    },
+    "ReminderDoc": {
+      "title": "ReminderDoc",
+      "description": "Pengingat tagihan dan jadwal keuangan",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "type": { "type": "string", "enum": ["tagihan", "cicilan", "utang", "tabungan", "pemasukan", "berulang"] },
+        "amount": { "type": "number" },
+        "dueDate": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$", "maxLength": 10 },
+        "recurrence": { "type": "string", "enum": ["none", "daily", "weekly", "monthly", "yearly"] },
+        "isCompleted": { "type": "boolean" },
+        "walletId": { "type": "string", "maxLength": 128 },
+        "note": { "type": "string", "maxLength": 300 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "userId", "title", "type", "amount", "dueDate", "recurrence", "isCompleted", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}/private/{docId}": {
+      "schema": { "$ref": "#/entities/UserProfileDoc" },
+      "description": "Dokumen profil privat milik pengguna (hanya bisa diakses oleh pemilik UID)."
+    },
+    "/users/{userId}/settings/{settingId}": {
+      "schema": { "$ref": "#/entities/FinancialSettingsDoc" },
+      "description": "Pengaturan aplikasi dan tema milik pengguna."
+    },
+    "/users/{userId}/wallets/{walletId}": {
+      "schema": { "$ref": "#/entities/WalletDoc" },
+      "description": "Daftar dompet milik pengguna."
+    },
+    "/users/{userId}/categories/{categoryId}": {
+      "schema": { "$ref": "#/entities/CategoryDoc" },
+      "description": "Kategori dan subkategori transaksi milik pengguna."
+    },
+    "/users/{userId}/transactions/{transactionId}": {
+      "schema": { "$ref": "#/entities/TransactionDoc" },
+      "description": "Riwayat transaksi keuangan milik pengguna."
+    },
+    "/users/{userId}/budgets/{budgetId}": {
+      "schema": { "$ref": "#/entities/BudgetDoc" },
+      "description": "Anggaran pengeluaran milik pengguna."
+    },
+    "/users/{userId}/savingsGoals/{goalId}": {
+      "schema": { "$ref": "#/entities/SavingsGoalDoc" },
+      "description": "Target tabungan milik pengguna."
+    },
+    "/users/{userId}/debts/{debtId}": {
+      "schema": { "$ref": "#/entities/DebtDoc" },
+      "description": "Catatan utang dan cicilan milik pengguna."
+    },
+    "/users/{userId}/receivables/{receivableId}": {
+      "schema": { "$ref": "#/entities/ReceivableDoc" },
+      "description": "Catatan piutang milik pengguna."
+    },
+    "/users/{userId}/assets/{assetId}": {
+      "schema": { "$ref": "#/entities/AssetDoc" },
+      "description": "Daftar aset non-kas milik pengguna."
+    },
+    "/users/{userId}/investments/{investmentId}": {
+      "schema": { "$ref": "#/entities/InvestmentDoc" },
+      "description": "Portofolio investasi manual milik pengguna."
+    },
+    "/users/{userId}/reminders/{reminderId}": {
+      "schema": { "$ref": "#/entities/ReminderDoc" },
+      "description": "Pengingat tagihan dan jadwal keuangan milik pengguna."
+    }
+  }
+}
